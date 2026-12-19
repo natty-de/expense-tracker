@@ -1,8 +1,9 @@
+# The below variable stores a list of dictionaries of expenses
 expenses = []
-
+# This function adds expenses to the expenses list as a dictionary
 def add(name, amount):
     expenses.append({name: amount})
-
+# This function displays all the expenses nicely
 def display():
     if expenses == []:
         print('There is no Expense to display: First you need to add Expenses.')
@@ -34,15 +35,16 @@ def total():
         total_item += 1
         for amount in i.values():
             total_expense += amount
-    print(f"Number of expenses: {total_item}\nTotal spent: ${total_expense}\n")
-    biggest()       
+    print(f"Number of expenses: {total_item}\nTotal spent: ${total_expense}\n")   
 
+# Adding expenses
 add("banana", 45)
 add("coffee", 20)
 add('soap', 100)
 add('toothpaste', 205)
 add('date', 2470)
 
+# Displaying
 display()
 
 biggest()
