@@ -77,6 +77,6 @@ def main():
         elif u_input  == 'exit':
             break
         else:
-            print("Invalid put: You must choose from the specified actions.")
+            print("Invalid input: You must choose from the specified actions.")
 if __name__ =='__main__':
     main()
