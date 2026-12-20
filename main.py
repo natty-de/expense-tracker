@@ -39,18 +39,26 @@ class Expense:
                 total_expense += amount
         print(f"Number of expenses: {total_item}\nTotal spent: ${total_expense}\n")   
 
-# Adding expenses
 expense = Expense()
 
-expense.add("banana", 45)
-expense.add("coffee", 20)
-expense.add('soap', 100)
-expense.add('toothpaste', 205)
-expense.add('date', 2470)
+def main(d='first'):
+    if d == 'first':
+        print(f"{'[Expense Tracker]':-^100}")
+        d = 'again'
+    if d == 'stop':
+        return
+    u_input = input('"add" to record expenses,      "total" to see the total money spent,     "display" to see the expense history,     "exit" to exit from the program.\nChoose what you would like to do by entering the "action", and clicking Enter: ')
 
-# Displaying
-expense.display()
-
-expense.biggest()
-
-expense.total()
+    if u_input.lower() == 'add':
+        n_input = input("Enter expense name: ")
+        a_amount = int(input("Enter amount spent: "))
+        expense.add(n_input,a_amount)
+    if u_input.lower() == 'display':
+        expense.display()
+    if u_input.lower() == 'total':
+        expense.total()
+    if u_input.lower() == 'exit':
+        d = 'stop'
+    main(d)
+if __name__ =='__main__':
+    main()
