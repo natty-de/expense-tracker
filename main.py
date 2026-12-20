@@ -13,17 +13,17 @@ class Expense:
                 self.expenses[category][name] += amount
             else:
                 self.expenses[category][name] = amount
-        self.expenses[category] = {name: amount}
+        else:
+            self.expenses[category] = {name: amount}
         return self.expenses
     def display(self):
         if not self.expenses:
-            print('There is no Expense to display: First you need to add Expenses.')
-            return
+            return 'There is no Expense to display: First you need to add Expenses.'
         result = 'Here are all the expenses\n\n'
         for c, cv in self.expenses.items():
             result += f'{c}:\n'
             for i, (k, v) in enumerate(cv.items(), start=1):
-                result += f'   {i}. {k}: ${v}\n'
+                result += f'   {i}. {k}: ${v:.2f}\n'
         return result
 
     def biggest(self):
@@ -57,7 +57,7 @@ def files():
     try:
         with open('data.json', 'r', encoding='utf-8') as data:
             expense.expenses = json.load(data)
-    except FileNotFoundError:
+    except (FileNotFoundError, json.JSONDecodeError):
         with open('data.json', 'w', encoding='utf-8') as file:
             json.dump({}, file, indent=2)
 
@@ -71,10 +71,24 @@ def main():
 
         if u_input == 'add':
             print('-' * 100)
-            c_input = input("Enter category: ")
-            n_input = input("Enter expense name: ")
-            a_amount = float(input("Enter amount spent: "))
             
+
+            try:
+                c_input = input("Enter category: ")
+                c_input = c_input.strip().lower()
+                if not c_input:
+                    raise ValueError("Invalid Input: category can't be empty")
+                n_input = input("Enter expense name: ")
+                n_input = n_input.strip().lower()
+                if not n_input:
+                    raise ValueError("Invalid Input: expense name can't be empty")
+                a_amount = float(input("Enter amount spent: "))
+                if a_amount <= 0:
+                    raise ValueError("Invalid Input: amount has to be greater than 0.")
+            except ValueError as e:
+                print(f"\nError: {e}")
+                print('-' * 100)
+                continue
             with open('data.json', 'w', encoding='utf-8') as f:
                 json.dump(expense.add(n_input,a_amount,c_input), f, indent=2)
             print("Expense recorded successfully.")
