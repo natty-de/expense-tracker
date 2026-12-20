@@ -1,52 +1,82 @@
-# The below variable stores a list of dictionaries of expenses
-expenses = []
-# This function adds expenses to the expenses list as a dictionary
-def add(name, amount):
-    expenses.append({name: amount})
-# This function displays all the expenses nicely
-def display():
-    if expenses == []:
-        print('There is no Expense to display: First you need to add Expenses.')
-        return
-    print('Here are all the expenses\n')
-    for i, each in enumerate(expenses, start=1):
-        for key, value in each.items():
-            print(f'{i}. {key}: ${value}')
-    print()
+# Class initialization
+class Expense:
+    def __init__(self):
+        self.expenses = {}
+        
+    def add(self, name, amount, category):
+        name = name.strip().lower()
+        category = category.strip().lower()
+        if category in self.expenses:
+            if name in self.expenses[category]:
+                self.expenses[category][name] += amount
+            else:
+                self.expenses[category][name] = amount
+            return   
+        self.expenses[category] = {name: amount}
 
-def biggest():
-    if expenses == []:
-        print("There is no expense spent.")
-        return
-    big = 0
-    for i in expenses:
-        for amount in i.values():
-            if amount > big:
-                big = amount
-    print(f"The biggest expense is ${big}\n")
+    def display(self):
+        if self.expenses == []:
+            print('There is no Expense to display: First you need to add Expenses.')
+            return
+        print('Here are all the expenses\n')
+        for i, each in enumerate(self.expenses, start=1):
+            for key, value in each.items():
+                print(f'{i}. {key}: ${value}')
+        print()
 
-def total():
-    if expenses == []:
-        print("There is no expense spent.")
-        return
-    total_expense = 0
-    total_item = 0
-    for i in expenses:
-        total_item += 1
-        for amount in i.values():
-            total_expense += amount
-    print(f"Number of expenses: {total_item}\nTotal spent: ${total_expense}\n")   
+    def biggest(self):
+        if self.expenses == []:
+            print("There is no expense spent.")
+            return
+        big = 0
+        for i in self.expenses:
+            for amount in i.values():
+                if amount > big:
+                    big = amount
+        print(f"The biggest expense is ${big}\n")
 
-# Adding expenses
-add("banana", 45)
-add("coffee", 20)
-add('soap', 100)
-add('toothpaste', 205)
-add('date', 2470)
+    def total(self):
+        if self.expenses == []:
+            print("There is no expense spent.")
+            return
+        total_expense = 0
+        total_item = 0
+        for i in self.expenses:
+            total_item += 1
+            for amount in i.values():
+                total_expense += amount
+        print(f"Number of expenses: {total_item}\nTotal spent: ${total_expense}\n")   
 
-# Displaying
-display()
 
-biggest()
 
-total()
+expense = Expense()
+
+def main():
+    print(f"{'[Expense Tracker]':-^100}")
+    while True:
+        u_input = input('"add" to record expenses,      "total" to see the total money spent,     "display" to see the expense history,     "exit" to exit from the program.\nChoose what you would like to do by entering the "action", and clicking Enter: ')
+        u_input = u_input.strip().lower()
+
+
+
+        if u_input == 'add':
+            print('-' * 100)
+            c_input = input("Enter category: ")
+            n_input = input("Enter expense name: ")
+            a_amount = float(input("Enter amount spent: "))
+            expense.add(n_input,a_amount,c_input)
+            print("Expense recorded successfully.")
+            print('-' * 100)
+
+
+        
+        elif u_input == 'display':
+            expense.display()
+        elif u_input == 'total':
+            expense.total()
+        elif u_input  == 'exit':
+            break
+        else:
+            print("Invalid put: You must choose from the specified actions.")
+if __name__ =='__main__':
+    main()
