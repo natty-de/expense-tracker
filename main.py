@@ -13,18 +13,18 @@ class Expense:
                 self.expenses[category][name] += amount
             else:
                 self.expenses[category][name] = amount
-            return   
         self.expenses[category] = {name: amount}
-
+        return self.expenses
     def display(self):
         if not self.expenses:
             print('There is no Expense to display: First you need to add Expenses.')
             return
-        print('Here are all the expenses\n')
-        for i, each in enumerate(self.expenses, start=1):
-            for key, value in each.items():
-                print(f'{i}. {key}: ${value}')
-        print()
+        result = 'Here are all the expenses\n\n'
+        for c, cv in self.expenses.items():
+            result += f'{c}:\n'
+            for i, (k, v) in enumerate(cv.items(), start=1):
+                result += f'   {i}. {k}: ${v}\n'
+        return result
 
     def biggest(self):
         if self.expenses == []:
@@ -74,14 +74,16 @@ def main():
             c_input = input("Enter category: ")
             n_input = input("Enter expense name: ")
             a_amount = float(input("Enter amount spent: "))
-            expense.add(n_input,a_amount,c_input)
+            
+            with open('data.json', 'w', encoding='utf-8') as f:
+                json.dump(expense.add(n_input,a_amount,c_input), f, indent=2)
             print("Expense recorded successfully.")
             print('-' * 100)
 
 
         
         elif u_input == 'display':
-            expense.display()
+            print(expense.display())
         elif u_input == 'total':
             expense.total()
         elif u_input  == 'exit':
