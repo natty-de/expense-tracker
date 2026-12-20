@@ -1,3 +1,5 @@
+import json
+
 # Class initialization
 class Expense:
     def __init__(self):
@@ -15,7 +17,7 @@ class Expense:
         self.expenses[category] = {name: amount}
 
     def display(self):
-        if self.expenses == []:
+        if not self.expenses:
             print('There is no Expense to display: First you need to add Expenses.')
             return
         print('Here are all the expenses\n')
@@ -51,6 +53,14 @@ class Expense:
 
 expense = Expense()
 
+def files():
+    try:
+        with open('data.json', 'r', encoding='utf-8') as data:
+            expense.expenses = json.load(data)
+    except FileNotFoundError:
+        with open('data.json', 'w', encoding='utf-8') as file:
+            json.dump({}, file, indent=2)
+
 def main():
     print(f"{'[Expense Tracker]':-^100}")
     while True:
@@ -79,4 +89,5 @@ def main():
         else:
             print("Invalid input: You must choose from the specified actions.")
 if __name__ =='__main__':
+    files()
     main()
