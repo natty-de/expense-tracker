@@ -27,27 +27,28 @@ class Expense:
         return result
 
     def biggest(self):
-        if self.expenses == []:
-            print("There is no expense spent.")
-            return
-        big = 0
-        for i in self.expenses:
-            for amount in i.values():
-                if amount > big:
-                    big = amount
-        print(f"The biggest expense is ${big}\n")
+        if not self.expenses:
+            return "There is no expense spent."
+        big_size = 0
+        big_name = ''
+        for c, cv in self.expenses.items():
+            for n,a in cv.items():
+                if a > big_size:
+                    big_size = a
+                    big_name = n
+
+        return f"The biggest expense is '{big_name}' = ${big_size:.2f}\n"
 
     def total(self):
-        if self.expenses == []:
-            print("There is no expense spent.")
-            return
+        if not self.expenses:
+            return "There is no expense spent."
         total_expense = 0
         total_item = 0
-        for i in self.expenses:
-            total_item += 1
-            for amount in i.values():
+        for c, cv in self.expenses.items():
+            for amount in cv.values():
+                total_item += 1
                 total_expense += amount
-        print(f"Number of expenses: {total_item}\nTotal spent: ${total_expense}\n")   
+        return f"Number of expenses: {total_item}\nTotal spent: ${total_expense:.2f}\n"
 
 
 
@@ -64,7 +65,7 @@ def files():
 def main():
     print(f"{'[Expense Tracker]':-^100}")
     while True:
-        u_input = input('"add" to record expenses,      "total" to see the total money spent,     "display" to see the expense history,     "exit" to exit from the program.\nChoose what you would like to do by entering the "action", and clicking Enter: ')
+        u_input = input('"add" to record expenses,      "total" to see the total money spent,     "display" to see the expense history,     "big" to see the biggest expense,     "exit" to exit from the program.\nChoose what you would like to do by entering the "action", and clicking Enter: ')
         u_input = u_input.strip().lower()
 
 
@@ -97,9 +98,20 @@ def main():
 
         
         elif u_input == 'display':
+            print('-' * 100)
             print(expense.display())
+            print('-' * 100)
+
         elif u_input == 'total':
-            expense.total()
+            print('-' * 100)
+            print(expense.total())
+            print('-' * 100)
+
+        elif u_input == 'big':
+            print('-' * 100)
+            print(expense.biggest())
+            print('-' * 100)
+
         elif u_input  == 'exit':
             break
         else:
