@@ -30,13 +30,14 @@ class Expense:
         if not self.expenses:
             return "There is no expense spent."
         big_size = 0
+        big_name = ''
         for c, cv in self.expenses.items():
             for n,a in cv.items():
                 if a > big_size:
                     big_size = a
                     big_name = n
 
-        return f"The biggest expense is '{n}' = ${big_size}\n"
+        return f"The biggest expense is '{big_name}' = ${big_size:.2f}\n"
 
     def total(self):
         if not self.expenses:
@@ -47,7 +48,7 @@ class Expense:
             for amount in cv.values():
                 total_item += 1
                 total_expense += amount
-        return f"Number of expenses: {total_item}\nTotal spent: ${total_expense}\n"
+        return f"Number of expenses: {total_item}\nTotal spent: ${total_expense:.2f}\n"
 
 
 
